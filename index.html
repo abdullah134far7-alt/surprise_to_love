@@ -1,0 +1,3126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sowdha ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f5a9bd;
+    --deep: #a8325b;
+    --dark: #321b2a;
+    --cream: #fff8f5;
+    --gold: #e7bd75;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at top left, #ffe1e9, transparent 40%),
+        radial-gradient(circle at bottom right, #f7d9e5, transparent 40%),
+        linear-gradient(135deg, #fff7f4, #fce8ef);
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 28px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn .8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.content {
+    width: min(100%, 720px);
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--deep);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: 16px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.muted {
+    color: #805d6c;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    border-radius: 40px;
+    padding: 14px 27px;
+    color: white;
+    background: linear-gradient(135deg, #c94f78, #963154);
+    box-shadow: 0 9px 24px #a8325b30;
+    transition: .25s ease;
+    font-weight: 700;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 28px #a8325b40;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    color: var(--deep);
+    background: white;
+    border: 1px solid #edc4d1;
+    box-shadow: none;
+}
+
+.heart {
+    color: #d84c79;
+    display: inline-block;
+    animation: heartbeat 1.4s infinite;
+}
+
+.opening-heart {
+    font-size: 75px;
+    margin-bottom: 22px;
+}
+
+.small-note {
+    font-size: 13px;
+    color: #987584;
+    margin-top: 18px;
+}
+
+/* OPENING AND BIRTHDAY CARD */
+
+.celebration-content {
+    max-width: 650px;
+}
+
+.birthday-card {
+    background: rgba(255,255,255,.9);
+    border: 1px solid #f2d2dc;
+    border-radius: 25px;
+    padding: 27px 25px;
+    box-shadow: 0 18px 50px #9c42651c;
+    margin: 18px auto;
+}
+
+.card-top {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--deep);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.birthday-card h2 {
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+    margin-bottom: 14px;
+}
+
+.birthday-card p {
+    font-size: clamp(13px, 2.5vw, 15px);
+    line-height: 1.65;
+    margin: 8px 0;
+    color: #694456;
+}
+
+.card-signature {
+    margin-top: 16px !important;
+    color: var(--deep) !important;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px !important;
+}
+
+.sparkles {
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin: 12px 0;
+}
+
+/* =================================================
+   CAKE CELEBRATION BACKGROUND
+================================================= */
+
+#cakeScreen {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: none !important;
+}
+
+/* Background image layer only */
+#cakeScreen::before {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    z-index: -1;
+
+    background:
+        linear-gradient(rgba(35, 8, 43, .25), rgba(35, 8, 43, .35)),
+        url("./cake-background.png") center center / cover no-repeat;
+
+    filter: blur(0px);
+    transform: scale(1);
+    transition: filter 1s ease, transform 1s ease;
+}
+
+/* Blur the background only */
+#cakeScreen.cinematic-blur::before {
+    filter: blur(9px);
+    transform: scale(1.04);
+}
+
+/* Keep all cake content clear */
+#cakeScreen > * {
+    position: relative;
+}
+/* =================================================
+   THREE-TIER BIRTHDAY CAKE
+================================================= */
+
+.cake-area {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    margin: 15px auto 5px;
+}
+
+.cake-piece {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 13px 13px 9px 9px;
+
+    background: linear-gradient(
+        to bottom,
+        #fff5f6 0%,
+        #ffc2d5 23%,
+        #f18cac 24%,
+        #d95f8b 100%
+    );
+
+    border: 3px solid #ffe2e9;
+
+    box-shadow:
+        inset 0 -9px 0 #bd4772,
+        0 8px 14px #41102d55;
+
+    transition: transform 1s ease;
+}
+
+.cake-piece::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: -13px;
+    width: calc(100% + 6px);
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #ffe3ed);
+    border: 2px solid #f7c3d4;
+}
+
+.cake-bottom {
+    width: 270px;
+    height: 78px;
+    bottom: 20px;
+}
+
+.cake-middle {
+    width: 215px;
+    height: 68px;
+    bottom: 98px;
+}
+
+.cake-top {
+    width: 160px;
+    height: 60px;
+    bottom: 166px;
+}
+
+/* Cake halves */
+
+.piece-left {
+    clip-path: polygon(0 0, 53% 0, 47% 100%, 0 100%);
+}
+
+.piece-right {
+    clip-path: polygon(53% 0, 100% 0, 100% 100%, 47% 100%);
+}
+
+/* NAME AND AGE PLAQUE */
+
+.cake-name {
+    position: absolute;
+    z-index: 8;
+    left: 50%;
+    bottom: 119px;
+    transform: translateX(-50%);
+    width: 166px;
+    padding: 6px 4px;
+    border-radius: 8px;
+
+    background: linear-gradient(135deg, #fff0bd, #dba94f);
+    color: #79324b;
+    border: 2px solid #fff3cc;
+
+    box-shadow: 0 3px 9px #4b153255;
+
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.cake-age {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 2px;
+}
+
+/* 20 CANDLES */
+
+.candle {
+    position: absolute;
+    z-index: 9;
+    bottom: 226px;
+    width: 5px;
+    height: 38px;
+    border-radius: 4px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0 5px,
+        #e95c91 5px 9px
+    );
+
+    box-shadow: 0 2px 4px #45122b66;
+    transition: opacity .6s, transform .6s;
+}
+
+.flame {
+    position: absolute;
+    width: 11px;
+    height: 16px;
+    top: -17px;
+    left: -3px;
+
+    background: #ffbd42;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #ffb52e;
+
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+    to {
+        transform: rotate(-40deg) scale(1.13);
+    }
+}
+
+/* BLOW OUT CANDLES */
+
+.candles-out .flame {
+    animation: blowOut .65s forwards;
+}
+
+@keyframes blowOut {
+    0% {
+        opacity: 1;
+        transform: rotate(-45deg) scale(1);
+    }
+    35% {
+        opacity: .7;
+        transform: translateX(12px) rotate(-65deg) scale(.8);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(22px) rotate(-80deg) scale(0);
+    }
+}
+
+/* CAKE BASE */
+
+.cake-base {
+    position: absolute;
+    z-index: 1;
+    bottom: 10px;
+    left: 15px;
+    width: 280px;
+    height: 17px;
+    border-radius: 50%;
+    background: linear-gradient(#ffe4ee, #d47b9d);
+    box-shadow: 0 7px 15px #260b2555;
+}
+
+/* =================================================
+   ANIMATED KNIFE
+================================================= */
+
+.cake-knife {
+    position: absolute;
+    z-index: 15;
+    top: 20px;
+    right: -35px;
+    font-size: 66px;
+    opacity: 0;
+    transform: rotate(-35deg) translate(100px, -80px);
+    pointer-events: none;
+}
+
+.knife-cutting .cake-knife {
+    animation: knifeSlice 1.25s ease-in-out forwards;
+}
+
+@keyframes knifeSlice {
+    0% {
+        opacity: 0;
+        transform: rotate(-35deg) translate(100px, -80px);
+    }
+    20% {
+        opacity: 1;
+    }
+    65% {
+        opacity: 1;
+        transform: rotate(30deg) translate(-105px, 100px);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(55deg) translate(-150px, 140px);
+    }
+}
+
+/* =================================================
+   CAKE SEPARATES INTO PIECES
+================================================= */
+
+.cake-cut .piece-left {
+    transform: translateX(calc(-50% - 13px)) rotate(-3deg);
+}
+
+.cake-cut .piece-right {
+    transform: translateX(calc(-50% + 13px)) rotate(3deg);
+}
+
+.cake-cut .cake-middle.piece-left {
+    transform: translateX(calc(-50% - 18px)) rotate(-5deg);
+}
+
+.cake-cut .cake-middle.piece-right {
+    transform: translateX(calc(-50% + 18px)) rotate(5deg);
+}
+
+.cake-cut .cake-top.piece-left {
+    transform: translateX(calc(-50% - 23px)) rotate(-7deg);
+}
+
+.cake-cut .cake-top.piece-right {
+    transform: translateX(calc(-50% + 23px)) rotate(7deg);
+}
+
+.cake-cut .cake-name {
+    opacity: 0;
+    transition: opacity .5s;
+}
+
+/* =================================================
+   ROMANTIC LETTER
+================================================= */
+
+.letter {
+    text-align: left;
+    background: #fffdfb;
+    border: 1px solid #f1d8d9;
+    border-radius: 18px;
+    padding: clamp(22px, 5vw, 42px);
+    box-shadow: 0 15px 40px #8d40501c;
+    line-height: 1.9;
+    color: #684657;
+    margin: 20px 0;
+}
+
+.letter h2 {
+    text-align: center;
+    color: var(--deep);
+}
+
+.letter p {
+    margin: 14px 0;
+}
+
+.letter .poem {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #a13e65;
+    padding: 16px 0;
+}
+
+/* =================================================
+   GIFT BOX
+================================================= */
+
+.gift-stage {
+    width: 210px;
+    height: 190px;
+    margin: 30px auto 15px;
+    position: relative;
+    cursor: pointer;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 180px;
+    height: 120px;
+    background: linear-gradient(135deg, #d94f7d, #a92e5c);
+    border-radius: 8px;
+    box-shadow: 0 15px 30px #a8325b30;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    height: 120px;
+    width: 27px;
+    background: #f8d78f;
+    left: 76px;
+    top: 0;
+}
+
+.gift-lid {
+    position: absolute;
+    z-index: 2;
+    left: 5px;
+    top: 43px;
+    width: 200px;
+    height: 37px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ed82a2, #bd3d6b);
+    transition: transform 1s ease;
+    transform-origin: left bottom;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 37px;
+    left: 86px;
+    background: #f8d78f;
+}
+
+.gift-bow {
+    position: absolute;
+    z-index: 3;
+    left: 80px;
+    top: 14px;
+    font-size: 48px;
+    transition: .7s;
+}
+
+.gift-open .gift-lid {
+    transform: translate(-25px, -55px) rotate(-28deg);
+}
+
+.gift-open .gift-bow {
+    transform: translateY(-50px) rotate(20deg);
+    opacity: 0;
+}
+
+.gift-poem {
+    display: none;
+    max-width: 470px;
+    margin: 20px auto;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #f0d2dc;
+    border-radius: 18px;
+    color: #8e3459;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    animation: fadeIn 1s ease;
+}
+
+.gift-poem.show {
+    display: block;
+}
+
+/* =================================================
+   SECRET KEY AND COUNTDOWN
+================================================= */
+
+.key-input {
+    width: min(100%, 300px);
+    padding: 15px;
+    margin: 20px 0 12px;
+    border: 1px solid #e7b8c9;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 4px;
+    background: white;
+}
+
+.key-input:focus {
+    border-color: var(--deep);
+    box-shadow: 0 0 0 3px #c94f7820;
+}
+
+.error {
+    color: #c12e51;
+    min-height: 24px;
+    margin: 8px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.time-box {
+    min-width: 75px;
+    padding: 17px 12px;
+    background: white;
+    border: 1px solid #f1cbd7;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px #9b4c6710;
+}
+
+.time-box strong {
+    display: block;
+    color: var(--deep);
+    font-size: 27px;
+}
+
+.time-box span {
+    font-size: 11px;
+    color: #997587;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =================================================
+   FLOATING HEARTS AND ANIMATIONS
+================================================= */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d75b85;
+    opacity: .55;
+    pointer-events: none;
+    animation: floatUp 9s linear infinite;
+    z-index: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .screen {
+        padding: 20px 14px;
+    }
+
+    .birthday-card {
+        padding: 20px 16px;
+    }
+
+    .cake-area {
+        transform: scale(.88);
+        transform-origin: top center;
+        margin-bottom: -30px;
+    }
+
+    .letter {
+        padding: 20px;
+    }
+
+    #cakeScreen {
+        background-position: center center;
+    }
+}
+
+/* ROYAL CAKE DECORATIONS */
+
+.cake-piece {
+    background:
+        radial-gradient(circle, #fff4e8 1.5px, transparent 2px) 5px 8px / 19px 18px,
+        linear-gradient(to bottom, #fff5f6 0%, #ffc2d5 23%, #f18cac 24%, #d95f8b 100%);
+}
+
+.cake-piece::after {
+    content: "✦  •  ✦  •  ✦";
+    position: absolute;
+    bottom: 9px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffe6a6;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-shadow: 0 1px 3px #8b3c51;
+}
+
+.cake-top::after {
+    content: "♡  ✿  ♡";
+    font-size: 17px;
+    letter-spacing: 8px;
+}
+
+.cake-middle::after {
+    content: "✿  ✦  ✿  ✦";
+}
+
+.cake-bottom::after {
+    content: "♡  ✦  ♡  ✦  ♡";
+}
+
+.cake-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.cake-flower {
+    position: absolute;
+    font-size: 23px;
+    filter: drop-shadow(0 2px 3px #7b294855);
+}
+
+.cake-strawberry {
+    position: absolute;
+    font-size: 20px;
+    filter: drop-shadow(0 2px 3px #7b294855);
+}
+
+.cake-pearl {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, white, #f8d58a 70%);
+    box-shadow: 0 1px 3px #63334c66;
+}
+
+.cake-topper {
+    position: absolute;
+    z-index: 11;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 25px;
+    filter: drop-shadow(0 2px 4px #5b193c66);
+}
+
+.cake-cut .cake-decorations {
+    opacity: .95;
+}
+
+
+/* SERVING PLATE */
+
+.serving-plate {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: -5px;
+    width: 155px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(white, #f4dce6);
+    border: 4px solid #e8c77e;
+    box-shadow: 0 8px 18px #29102055;
+    opacity: 0;
+    transform: translate(-50%, 75px) scale(.65);
+    transition: transform 1.1s ease, opacity .7s ease;
+}
+
+.serving-plate::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #e5bf72;
+    border-radius: 50%;
+}
+
+/* Slice of birthday cake */
+
+.served-slice {
+    position: absolute;
+    z-index: 21;
+    left: 50%;
+    bottom: 9px;
+    font-size: 43px;
+    opacity: 0;
+    transform: translate(-50%, 65px) scale(.5) rotate(-15deg);
+    transition: transform 1s ease, opacity .7s ease;
+    filter: drop-shadow(0 4px 4px #42182d55);
+}
+
+/* Bring the plate forward */
+
+.plate-served .serving-plate {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+}
+
+.plate-served .served-slice {
+    opacity: 1;
+    transform: translate(-50%, -13px) scale(1.1) rotate(0deg);
+}
+
+/* A little sparkle around the serving */
+
+.serving-sparkle {
+    position: absolute;
+    z-index: 22;
+    left: 50%;
+    bottom: 45px;
+    font-size: 22px;
+    opacity: 0;
+    transform: translateX(-50%);
+}
+
+.plate-served .serving-sparkle {
+    animation: servingSparkle 1.8s ease 1s forwards;
+}
+
+@keyframes servingSparkle {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(.3);
+    }
+    40% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px) scale(.8);
+    }
+}
+
+.served-message {
+    display: none;
+    margin: 15px auto;
+    color: #fff4d8;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    text-shadow: 0 2px 8px #35102d;
+    animation: fadeIn 1s ease;
+}
+
+.served-message.show {
+    display: block;
+}
+
+/* BIG CAKE SLICE POP-UP */
+.served-slice.slice-zoom {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    z-index: 99999 !important;
+    font-size: 100px !important;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: slicePopUp 2.2s cubic-bezier(.2,.8,.2,1) forwards;
+    pointer-events: none;
+}
+
+@keyframes slicePopUp {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2) rotate(-15deg);
+        opacity: 0;
+    }
+    35% {
+        transform: translate(-50%, -50%) scale(1.5) rotate(8deg);
+        opacity: 1;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(2.3) rotate(-5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3.5) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+
+/* PLATE AND CAKE SLICE ZOOM TOGETHER */
+.serving-plate.plate-zoom {
+    animation: plateZoom 1.2s ease-out forwards;
+    transform-origin: center center;
+}
+
+.served-slice.slice-zoom {
+    animation: plateZoom 1.2s ease-out forwards;
+    transform-origin: center center;
+}
+
+/* CAKE SLICE POPS UP FROM THE PLATE */
+.served-slice.slice-pop {
+    animation: cakeSlicePop 1.1s cubic-bezier(.2,.8,.3,1.3) forwards;
+}
+
+@keyframes plateZoom {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.8);
+    }
+}
+
+@keyframes cakeSlicePop {
+    0% {
+        transform: translateY(0) scale(1.8);
+    }
+    55% {
+        transform: translateY(-110px) scale(2.1);
+    }
+    80% {
+        transform: translateY(-90px) scale(1.9);
+    }
+    100% {
+        transform: translateY(-100px) scale(2);
+    }
+}
+
+/* Keep the cake screen in its own layering context */
+#cakeScreen {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Blur only the background behind the cake */
+.cake-focus-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(25, 5, 25, 0.25);
+    backdrop-filter: blur(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease, backdrop-filter 0.8s ease;
+}
+
+.cake-focus-overlay.active {
+    opacity: 1;
+    backdrop-filter: blur(9px);
+}
+
+/* Keep cake serving above the blur */
+#cakeArea {
+    position: relative;
+    z-index: 11;
+}
+
+/* Plate stays centered */
+.serving-plate {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+}
+
+/* Cake slice sits ON the plate */
+.served-slice {
+    position: absolute;
+    z-index: 21;
+    left: 50%;
+    top: 48%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+}
+
+/* Zoom the plate and slice together */
+.serving-plate.cinematic-zoom {
+    animation: plateZoom 1.5s ease forwards;
+}
+
+.served-slice.cinematic-zoom {
+    animation: sliceZoom 1.5s ease forwards;
+}
+
+@keyframes plateZoom {
+    to {
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+}
+
+@keyframes sliceZoom {
+    to {
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+}
+
+/* Slice pops up while plate remains still */
+.served-slice.cinematic-pop {
+    animation: slicePop 1.1s cubic-bezier(.2,.9,.3,1.4) forwards;
+}
+
+@keyframes slicePop {
+    0% {
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+    55% {
+        transform: translate(-50%, calc(-50% - 75px)) scale(2.2);
+    }
+    80% {
+        transform: translate(-50%, calc(-50% - 55px)) scale(2);
+    }
+    100% {
+        transform: translate(-50%, calc(-50% - 65px)) scale(2.1);
+    }
+}
+/* Birthday cake screen heading colors */
+#cakeScreen h1 {
+    color: #fff0cf !important;
+    text-shadow:
+        0 0 8px rgba(255, 220, 160, 0.8),
+        0 0 20px rgba(255, 180, 100, 0.6),
+        2px 3px 5px rgba(70, 15, 45, 0.6);
+}
+
+/* Subtitle */
+#cakeScreen p {
+    color: #ffe4ee !important;
+    text-shadow: 0 2px 5px rgba(50, 10, 35, 0.7);
+}
+/* WATCH GIFT REVEAL */
+.watch-reveal-stage {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 330px;
+    margin: 12px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.watch-glow {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 207, 145, .30),
+        rgba(217, 137, 166, .12),
+        transparent 70%
+    );
+    opacity: 0;
+}
+
+.watch-reveal-image {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: auto;
+    height: 310px;
+    max-width: 95%;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(100px) scale(.25);
+    filter: drop-shadow(0 12px 25px rgba(232, 175, 113, .3));
+}
+
+#watchReveal.watch-visible .watch-reveal-image {
+    animation: watchPopOut 1.7s cubic-bezier(.18,.85,.3,1.25) .15s forwards;
+}
+
+#watchReveal.watch-visible .watch-glow {
+    animation: watchGlow 2s ease .3s forwards;
+}
+
+@keyframes watchPopOut {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(.25) rotate(-12deg);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.08) rotate(3deg);
+    }
+    82% {
+        transform: translateY(5px) scale(.97) rotate(-1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes watchGlow {
+    0% { opacity: 0; transform: scale(.3); }
+    60% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: .7; transform: scale(1); }
+}
+
+.watch-message {
+    animation: watchMessageReveal 1s ease 1.7s both;
+}
+
+.watch-quote {
+    max-width: 490px;
+    margin: 8px auto 15px;
+    color: #ffe4ed;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 4vw, 25px);
+    line-height: 1.55;
+}
+
+@keyframes watchMessageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* SECOND SCREEN CINEMATIC TEXT ANIMATION */
+#celebration .content > .small,
+#celebration .content > h1,
+#celebration .content > h2,
+#celebration .song-title {
+    animation: birthdayTextReveal 1.2s ease both;
+}
+
+#celebration .content > h1 {
+    animation-delay: .2s;
+}
+
+#celebration .content > h2 {
+    animation-delay: .55s;
+}
+
+#celebration .song-title {
+    animation-delay: .8s;
+}
+
+@keyframes birthdayTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* SECOND SCREEN - BIRTHDAY HEADING */
+#cakeScreen h1,
+#cakeScreen h2,
+#cakeScreen h3 {
+    color: #fff0d2 !important;
+    text-shadow:
+        0 0 10px rgba(255, 218, 160, .65),
+        0 3px 12px rgba(50, 10, 40, .6);
+}
+
+/* SECOND SCREEN - FONT ENTRANCE ANIMATION */
+#cakeScreen.active .content > * {
+    animation: birthdayEntrance 1.1s ease both;
+}
+
+#cakeScreen.active .content > *:nth-child(1) {
+    animation-delay: .1s;
+}
+
+#cakeScreen.active .content > *:nth-child(2) {
+    animation-delay: .3s;
+}
+
+#cakeScreen.active .content > *:nth-child(3) {
+    animation-delay: .55s;
+}
+
+@keyframes birthdayEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+.watch-quote {
+    color: #a83260 !important;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+
+/* SECOND SCREEN – TWO-LINE TYPEWRITER */
+
+.birthday-typewriter {
+    line-height: 1.35;
+}
+
+.type-line-one,
+.type-line-two {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+/* FIRST LINE */
+.type-line-one {
+    border-right: 3px solid #b9436d;
+    animation:
+        typingFirst 1.6s steps(15, end) forwards,
+        cursorBlink 0.6s step-end 3;
+}
+
+/* SECOND LINE */
+.type-line-two {
+    color: #b9436d;
+    border-right: 3px solid transparent;
+    animation:
+        typingSecond 1.4s steps(13, end) 1.8s forwards,
+        cursorBlink 0.6s step-end 1.8s 3;
+}
+
+@keyframes typingFirst {
+    from {
+        width: 0;
+        border-right-color: #b9436d;
+    }
+    to {
+        width: 15ch;
+        border-right-color: transparent;
+    }
+}
+
+@keyframes typingSecond {
+    from {
+        width: 0;
+        border-right-color: #b9436d;
+    }
+    to {
+        width: 13ch;
+        border-right-color: transparent;
+    }
+}
+
+@keyframes cursorBlink {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+
+/* Birthday card appears after the heading */
+
+#celebrationScreen.active .birthday-card {
+    animation: cardReveal 1s ease 3.3s both;
+}
+
+#celebrationScreen.active .birthday-card p {
+    animation: cardTextReveal .8s ease both;
+}
+
+#celebrationScreen.active .birthday-card p:nth-of-type(1) {
+    animation-delay: 3.6s;
+}
+
+#celebrationScreen.active .birthday-card p:nth-of-type(2) {
+    animation-delay: 3.9s;
+}
+
+#celebrationScreen.active .birthday-card p:nth-of-type(3) {
+    animation-delay: 4.2s;
+}
+
+#celebrationScreen.active .birthday-card p:nth-of-type(4) {
+    animation-delay: 4.5s;
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   BIGGER BIRTHDAY CAKE
+================================= */
+
+.cake-area {
+    transform: translateX(-50%) scale(1.18);
+    transform-origin: center bottom;
+}
+
+/* =================================
+   BIGGER PLATE ZOOM
+================================= */
+
+@keyframes plateZoom {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(2.2);
+    }
+}
+
+/* =================================
+   BIGGER CAKE SLICE ZOOM
+================================= */
+
+@keyframes sliceZoom {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(2.2);
+    }
+}
+
+/* Slice pops out even bigger */
+
+@keyframes slicePop {
+    0% {
+        transform: translate(-50%, -50%) scale(2.2);
+    }
+
+    55% {
+        transform: translate(-50%, calc(-50% - 75px)) scale(2.6);
+    }
+
+    80% {
+        transform: translate(-50%, calc(-50% - 55px)) scale(2.4);
+    }
+
+    100% {
+        transform: translate(-50%, calc(-50% - 65px)) scale(2.5);
+    }
+}
+
+/* =================================
+   MOBILE SCREEN ADJUSTMENT
+================================= */
+
+@media (max-width: 600px) {
+    .cake-area {
+        transform: translateX(-50%) scale(0.94);
+    }
+}
+/* =====================================
+   CAKE SIZE ANIMATION
+===================================== */
+
+/* Big cake during candle blowing and cutting */
+#cakeArea {
+    scale: 1.30;
+    transition: scale 1.2s ease-in-out;
+    transform-origin: center center;
+}
+
+/* Shrink the cake after it has been cut */
+#cakeArea.plate-served {
+    scale: 0.78;
+}
+
+/* Mobile screen adjustment */
+@media (max-width: 600px) {
+    #cakeArea {
+        scale: 1.08;
+    }
+
+    #cakeArea.plate-served {
+        scale: 0.68;
+    }
+}
+
+/* FIX CAKE AND TEXT OVERLAPPING */
+
+#cakeScreen .cake-area {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.12) !important;
+    transform-origin: top center;
+    margin: 32px auto 75px !important;
+}
+
+/* Remove conflicting extra scale */
+#cakeArea {
+    scale: 1 !important;
+}
+
+/* Keep heading and captions clear */
+#cakeScreen .content > h1,
+#cakeScreen .content > p {
+    position: relative;
+    z-index: 3;
+}
+
+#cakeScreen .cake-caption,
+#cakeScreen .served-message {
+    position: relative;
+    z-index: 3;
+    margin-top: 20px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    #cakeScreen .cake-area {
+        transform: scale(.92) !important;
+        margin: 25px auto 45px !important;
+    }
+}
+
+/* REALISTIC BIRTHDAY CELEBRATION */
+
+.celebration-pop {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.celebration-pop span {
+    position: absolute;
+    top: 0;
+    opacity: 0;
+    display: inline-block;
+    filter: drop-shadow(2px 5px 5px #0005);
+    will-change: transform, opacity;
+}
+
+.celebration-pop .from-left {
+    left: 0;
+}
+
+.celebration-pop .from-right {
+    right: 0;
+}
+
+.celebration-pop .balloon {
+    animation: balloonFloat 3.5s ease-out forwards;
+    filter: drop-shadow(4px 7px 6px #0005);
+}
+
+.celebration-pop .confetti {
+    animation: confettiFall 2.8s ease-out forwards;
+}
+
+.celebration-pop .sparkle {
+    animation: sparkleGlow 2s ease-in-out forwards;
+}
+
+.celebration-pop .popper {
+    animation: popperBlast 2.4s ease-out forwards;
+}
+
+@keyframes balloonFloat {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.3) rotate(-15deg);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(var(--moveX), var(--moveY))
+                   scale(1.3) rotate(20deg);
+    }
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg) scale(.3);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(var(--moveX), var(--moveY))
+                   rotate(900deg) scale(1.1);
+    }
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(.2) rotate(0deg);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.5) rotate(90deg);
+    }
+}
+
+@keyframes popperBlast {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.2) rotate(0deg);
+    }
+    20% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(var(--moveX), var(--moveY))
+                   scale(1.3) rotate(360deg);
+    }
+}
+
+
+/* =================================================
+   NEW ROMANTIC ENDING: YOU'RE MY UNIVERSE
+================================================= */
+
+#universeScreen {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff5ff;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(92, 58, 145, .45), transparent 55%),
+        radial-gradient(ellipse at 15% 15%, rgba(42, 91, 151, .35), transparent 45%),
+        linear-gradient(145deg, #070b22, #111638 55%, #241337);
+}
+
+#universeScreen::before,
+#universeScreen::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 8% 18%, #fff 55%, transparent 65%),
+        radial-gradient(1.5px 1.5px at 24% 72%, #f8dfff 55%, transparent 65%),
+        radial-gradient(2px 2px at 42% 35%, #fff 55%, transparent 65%),
+        radial-gradient(1px 1px at 63% 14%, #fff 55%, transparent 65%),
+        radial-gradient(2px 2px at 82% 63%, #ffe8f7 55%, transparent 65%),
+        radial-gradient(1.5px 1.5px at 91% 29%, #fff 55%, transparent 65%);
+    background-size: 310px 260px;
+    animation: starDrift 45s linear infinite;
+}
+#universeScreen::after {
+    opacity: .45;
+    transform: scale(1.3);
+    animation-duration: 70s;
+    animation-direction: reverse;
+}
+@keyframes starDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(100px); }
+}
+
+.universe-content {
+    width: min(100%, 850px);
+    color: #fff5ff;
+    padding: 22px 0;
+}
+.universe-content .eyebrow { color: #e9c9ff; }
+.universe-title {
+    color: #fff4ff;
+    text-shadow: 0 0 18px #cba5ff88, 0 0 42px #9d7bff55;
+}
+.universe-subtitle {
+    color: #d8cbe9;
+    max-width: 600px;
+    margin: 0 auto 16px;
+}
+.universe-name {
+    margin: 12px 0 2px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.3rem, 8vw, 4.4rem);
+    letter-spacing: 5px;
+    color: #ffe4f3;
+    text-shadow: 0 0 12px #ffb9e8, 0 0 32px #b58cff;
+    animation: nameGlow 3s ease-in-out infinite alternate;
+}
+@keyframes nameGlow {
+    from { text-shadow: 0 0 10px #ffb9e8, 0 0 24px #b58cff66; }
+    to { text-shadow: 0 0 18px #fff, 0 0 42px #d69bff, 0 0 65px #a27cff; }
+}
+.star-map {
+    position: relative;
+    width: min(100%, 620px);
+    height: 330px;
+    margin: 8px auto 14px;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at center, #ffffff0b, transparent 70%);
+}
+.universe-star {
+    position: absolute;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #f5d9ff88;
+    border-radius: 50%;
+    color: #fff5c9;
+    background: radial-gradient(circle, #fff9d9 0%, #e6baff 20%, #9b75d8 48%, #5a438c 75%);
+    box-shadow: 0 0 12px #e8c4ff, 0 0 28px #a77cff99;
+    font-size: 23px;
+    animation: starPulse 2.2s ease-in-out infinite alternate;
+}
+.universe-star:hover { transform: scale(1.2); }
+.universe-star:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+@keyframes starPulse {
+    from { filter: brightness(.85); box-shadow: 0 0 9px #e8c4ff, 0 0 18px #a77cff77; }
+    to { filter: brightness(1.35); box-shadow: 0 0 18px #fff, 0 0 38px #c49bff; }
+}
+.universe-star.star-1 { left: 10%; top: 17%; }
+.universe-star.star-2 { left: 39%; top: 5%; animation-delay: .3s; }
+.universe-star.star-3 { right: 10%; top: 20%; animation-delay: .6s; }
+.universe-star.star-4 { left: 19%; bottom: 15%; animation-delay: .9s; }
+.universe-star.star-5 { left: 48%; bottom: 8%; animation-delay: 1.2s; }
+.universe-star.star-6 { right: 17%; bottom: 17%; animation-delay: 1.5s; }
+
+.star-message {
+    width: min(100% - 24px, 530px);
+    min-height: 82px;
+    margin: 0 auto 16px;
+    padding: 18px 22px;
+    border: 1px solid #d9c4ff55;
+    border-radius: 18px;
+    background: #ffffff10;
+    color: #fff3fb;
+    box-shadow: 0 12px 35px #0003, inset 0 0 22px #ffffff08;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.7;
+}
+.star-message span { color: #ffe1f1; font-family: 'Playfair Display', serif; font-size: 19px; }
+.constellation-heart {
+    width: min(230px, 65vw);
+    height: auto;
+    display: block;
+    margin: -2px auto 8px;
+    overflow: visible;
+    opacity: 0;
+    transform: scale(.65);
+    transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+}
+.constellation-heart.visible { opacity: 1; transform: scale(1); }
+.constellation-heart path {
+    fill: none;
+    stroke: #ffd8f1;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    filter: drop-shadow(0 0 7px #ffb9ed);
+}
+.constellation-heart.visible path { animation: drawConstellation 2.4s ease forwards; }
+@keyframes drawConstellation { to { stroke-dashoffset: 0; } }
+.constellation-caption { color: #e9d9ff; margin: 0 auto 18px; }
+
+#promiseScreen {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 15%, #ffe5f2 0, transparent 38%),
+        radial-gradient(circle at 90% 85%, #eadbff 0, transparent 35%),
+        linear-gradient(145deg, #fff8fb, #f7e8f4 55%, #f5eaff);
+}
+.promise-content { width: min(100%, 760px); }
+.promise-infinity {
+    font-size: clamp(85px, 18vw, 145px);
+    line-height: 1;
+    color: #bd5d91;
+    text-shadow: 0 0 12px #f6b9d5, 0 0 32px #c58be4aa;
+    animation: infinityFloat 3s ease-in-out infinite;
+}
+@keyframes infinityFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.06); }
+}
+.promise-card {
+    text-align: left;
+    padding: clamp(23px, 5vw, 42px);
+    margin: 20px auto;
+    border: 1px solid #edc9dc;
+    border-radius: 24px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 18px 55px #8e41651c;
+    backdrop-filter: blur(8px);
+}
+.promise-card h2 { text-align: center; color: #a8325b; }
+.promise-intro { text-align: center; color: #805d6c; margin-bottom: 18px; }
+.promise-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #f3e1e8;
+    color: #684657;
+    line-height: 1.65;
+    opacity: 0;
+    transform: translateY(13px);
+}
+.promise-line:last-child { border-bottom: 0; }
+.promise-line span { color: #c14f7b; font-size: 20px; }
+#promiseScreen.active .promise-line { animation: promiseReveal .75s ease forwards; }
+#promiseScreen.active .promise-line:nth-of-type(1) { animation-delay: .45s; }
+#promiseScreen.active .promise-line:nth-of-type(2) { animation-delay: .9s; }
+#promiseScreen.active .promise-line:nth-of-type(3) { animation-delay: 1.35s; }
+#promiseScreen.active .promise-line:nth-of-type(4) { animation-delay: 1.8s; }
+#promiseScreen.active .promise-line:nth-of-type(5) { animation-delay: 2.25s; }
+@keyframes promiseReveal { to { opacity: 1; transform: translateY(0); } }
+.promise-ending {
+    color: #a8325b;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(19px, 4vw, 24px);
+    text-align: center;
+    line-height: 1.65;
+    margin: 20px auto;
+}
+.universe-button {
+    background: linear-gradient(135deg, #8060bb, #493879);
+    box-shadow: 0 9px 24px #59418b44;
+}
+.promise-button { margin-top: 10px; }
+@media (max-width: 520px) {
+    .star-map { height: 285px; }
+    .universe-star { width: 42px; height: 42px; }
+    .universe-star.star-1 { left: 5%; top: 17%; }
+    .universe-star.star-3 { right: 5%; top: 17%; }
+    .universe-star.star-4 { left: 10%; bottom: 12%; }
+    .universe-star.star-6 { right: 10%; bottom: 12%; }
+    .promise-card { padding: 22px 18px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BIRTHDAY SONG -->
+<audio
+    id="birthdaySong"
+    src="the_mountain-happy-birthday-508020.mp3"
+    preload="auto">
+</audio>
+
+<!-- =================================================
+     SCREEN 1: SUSPENSE OPENING
+================================================= -->
+
+<section class="screen active" id="openingScreen">
+    <div class="content">
+
+        <div class="opening-heart heart">♥</div>
+
+        <div class="eyebrow">A little surprise awaits</div>
+
+        <h1>
+            For Someone<br>
+            <em>Incredibly Special</em>
+        </h1>
+
+        <p class="muted">
+            Some days are beautiful.
+            Some people make every day beautiful.
+        </p>
+
+        <p style="margin:12px 0 28px;">
+            And today is all about you, Sowdha. ❤️
+        </p>
+
+        <button onclick="showScreen('celebrationScreen')">
+            Open Your Surprise ✨
+        </button>
+
+        <p class="small-note">
+            Made with love, just for you.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 2: BIRTHDAY MESSAGE CARD
+================================================= -->
+
+<section class="screen" id="celebrationScreen">
+    <div class="content celebration-content">
+
+        <div class="eyebrow">
+            Today is your special day
+        </div>
+
+        <h1 class="birthday-typewriter">
+    <span class="type-line-one">Twenty Years of</span><br>
+    <span class="type-line-two">Beautiful You</span>
+</h1>
+
+        <div class="birthday-card">
+
+            <div class="card-top">
+                ✦ A BIRTHDAY WISH ✦
+            </div>
+
+            <div class="sparkles">
+                ✨ 💗 ✨
+            </div>
+
+            <h2>Happy 20th Birthday, Sowdha!</h2>
+
+            <p>
+                Today the world celebrates twenty beautiful years of you.
+            </p>
+
+            <p>
+                May your smile never fade, your dreams come true,
+                and your days be filled with happiness.
+            </p>
+
+            <p>
+                No matter how far apart we are,
+                you will always have a special place in my heart.
+            </p>
+
+            <p>
+                Happy birthday, my beautiful girl. I love you! ❤️
+            </p>
+
+            <p class="card-signature">
+                With all my love, always ❤️
+            </p>
+
+        </div>
+
+        <button onclick="goToCake()">
+            Let's Cut Your Birthday Cake 🎂
+        </button>
+
+        <p class="small-note">
+            There's one more birthday moment waiting for you...
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 3: CAKE CELEBRATION
+================================================= -->
+
+<section class="screen" id="cakeScreen">
+    
+    <div class="content">
+
+        <div class="eyebrow">
+            A celebration made just for you
+        </div>
+
+        <h1>It's Cake Time, Sowdha! 🎂</h1>
+
+        <p class="muted">
+            Twenty beautiful years.
+            Twenty reasons to celebrate you. ❤️
+        </p>
+
+        <div class="cake-area" id="cakeArea">
+
+            <!-- 20 candles -->
+            <div class="candle" style="left:78px"><div class="flame"></div></div>
+            <div class="candle" style="left:86px"><div class="flame"></div></div>
+            <div class="candle" style="left:94px"><div class="flame"></div></div>
+            <div class="candle" style="left:102px"><div class="flame"></div></div>
+            <div class="candle" style="left:110px"><div class="flame"></div></div>
+            <div class="candle" style="left:118px"><div class="flame"></div></div>
+            <div class="candle" style="left:126px"><div class="flame"></div></div>
+            <div class="candle" style="left:134px"><div class="flame"></div></div>
+            <div class="candle" style="left:142px"><div class="flame"></div></div>
+            <div class="candle" style="left:150px"><div class="flame"></div></div>
+            <div class="candle" style="left:158px"><div class="flame"></div></div>
+            <div class="candle" style="left:166px"><div class="flame"></div></div>
+            <div class="candle" style="left:174px"><div class="flame"></div></div>
+            <div class="candle" style="left:182px"><div class="flame"></div></div>
+            <div class="candle" style="left:190px"><div class="flame"></div></div>
+            <div class="candle" style="left:198px"><div class="flame"></div></div>
+            <div class="candle" style="left:206px"><div class="flame"></div></div>
+            <div class="candle" style="left:214px"><div class="flame"></div></div>
+            <div class="candle" style="left:222px"><div class="flame"></div></div>
+            <div class="candle" style="left:230px"><div class="flame"></div></div>
+
+            <!-- Three-tier cake pieces -->
+            <div class="cake-piece cake-bottom piece-left"></div>
+            <div class="cake-piece cake-bottom piece-right"></div>
+
+            <div class="cake-piece cake-middle piece-left"></div>
+            <div class="cake-piece cake-middle piece-right"></div>
+
+            <div class="cake-piece cake-top piece-left"></div>
+            <div class="cake-piece cake-top piece-right"></div>
+
+
+<!-- ROYAL CAKE DECORATIONS -->
+
+<div class="cake-decorations">
+
+    <div class="cake-topper"></div>
+
+    <!-- Flowers -->
+    <span class="cake-flower" style="left:105px;top:115px">🌸</span>
+    <span class="cake-flower" style="left:190px;top:115px">🌹</span>
+    <span class="cake-flower" style="left:68px;top:188px">🌸</span>
+    <span class="cake-flower" style="left:225px;top:188px">🌸</span>
+    <span class="cake-flower" style="left:50px;top:245px">🌹</span>
+    <span class="cake-flower" style="left:240px;top:245px">🌹</span>
+
+    <!-- Strawberries -->
+    <span class="cake-strawberry" style="left:145px;top:105px">🍓</span>
+    <span class="cake-strawberry" style="left:80px;top:155px">🍓</span>
+    <span class="cake-strawberry" style="left:210px;top:155px">🍓</span>
+
+    <!-- Golden pearls -->
+    <span class="cake-pearl" style="left:95px;top:205px"></span>
+    <span class="cake-pearl" style="left:120px;top:218px"></span>
+    <span class="cake-pearl" style="left:190px;top:218px"></span>
+    <span class="cake-pearl" style="left:215px;top:205px"></span>
+    <span class="cake-pearl" style="left:75px;top:270px"></span>
+    <span class="cake-pearl" style="left:110px;top:275px"></span>
+    <span class="cake-pearl" style="left:190px;top:275px"></span>
+    <span class="cake-pearl" style="left:225px;top:270px"></span>
+
+</div>
+
+
+            <!-- Name and age -->
+            <div class="cake-name">
+                SOWDHA
+                <span class="cake-age">20 YEARS</span>
+            </div>
+
+            <div class="cake-base"></div>
+
+
+<!-- PLATE WITH A SERVED CAKE SLICE -->
+
+<div class="serving-plate" id="servingPlate"></div>
+
+<div class="served-slice" id="servedSlice">
+    🍰
+</div>
+
+<div class="serving-sparkle">
+    ✨💗✨
+</div>
+
+
+            <!-- Animated knife -->
+            <div class="cake-knife" id="cakeKnife">🔪</div>
+
+        </div>
+
+        <p class="cake-caption" id="cakeCaption">
+            First, make a beautiful birthday wish, Sowdha! 💗
+        </p>
+
+<p id="servedMessage" class="served-message">
+    A special slice, served just for you, my Queen! 👑❤️
+</p>
+
+
+        <p
+            id="musicStatus"
+            class="small-note"
+            style="margin-bottom:18px;"
+        >
+            Your birthday melody is waiting... 🎵
+        </p>
+
+        <!-- FIRST STAGE: BLOW OUT CANDLES -->
+        <button
+            id="blowButton"
+            onclick="blowCandles()"
+        >
+            Blow Out Your Candles! 🕯️
+        </button>
+
+        <!-- SECOND STAGE: CUT CAKE -->
+        <button
+            id="cutCakeButton"
+            onclick="cutCake()"
+            style="display:none; margin-top:12px;"
+        >
+            Now Cut Your Cake! 🔪🎂
+        </button>
+
+        <!-- AFTER CAKE CUTTING -->
+        <div
+            id="afterCake"
+            style="display:none; margin-top:22px;"
+        >
+
+            <h2>Happy Birthday, My Queen! ❤️</h2>
+
+            <p class="muted" style="margin-bottom:18px;">
+                May every wish in your heart find its way to you.
+            </p>
+
+            <button onclick="goToLetter()">
+                A Letter From My Heart 💌
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 4: ROMANTIC LETTER
+================================================= -->
+
+<section class="screen" id="letterScreen">
+    <div class="content">
+
+        <div class="eyebrow">
+            A few words from my heart
+        </div>
+
+        <h1>To My Beautiful Sowdha ❤️</h1>
+
+        <div class="letter">
+
+            <h2>My Dearest Sowdha,</h2>
+
+            <p>Happy birthday, my love. ❤️</p>
+
+            <p>
+                Today is more than just another date on the calendar.
+                It is the day someone incredibly special came into this world.
+                I wish I could be beside you right now, hold your hand,
+                look into your eyes, and wish you the happiest birthday in person.
+            </p>
+
+            <p>
+                Distance may keep us from holding hands,
+                but never from holding each other in our hearts.
+                Every second apart reminds me how precious you are to me.
+                Even when I cannot be there physically,
+                a part of my heart is always right beside you.
+            </p>
+
+            <p>
+                I hope this new chapter brings you endless reasons to smile,
+                courage for every challenge, and beautiful opportunities
+                to chase your dreams. You deserve a life filled with kindness,
+                peace, laughter, and all the happiness your heart can hold.
+            </p>
+
+            <p>
+                I may not always find the perfect words to explain
+                what you mean to me, but I hope you never doubt
+                how special you are. Your happiness matters to me,
+                your dreams matter to me, and you matter to me
+                more than words can express.
+            </p>
+
+            <p class="poem">
+                Distance may keep our hands apart,<br>
+                But never the closeness of my heart.<br>
+                Through every sunrise, every mile,<br>
+                You are my reason for every smile. ❤️
+            </p>
+
+            <p>
+                On your twentieth birthday, I wish you a thousand
+                beautiful beginnings. Keep smiling, keep shining,
+                and never stop being the wonderful person you are.
+            </p>
+
+            <p>
+                Happy birthday once again, my beautiful girl.
+                I am sending you the warmest hug, the sweetest kiss,
+                and all my love across every mile between us.
+            </p>
+
+            <p style="
+                text-align:right;
+                color:#a13e65;
+                font-family:'Playfair Display',serif;
+                font-style:italic;
+            ">
+                Forever yours,<br>
+                With love, always ❤️
+            </p>
+
+        </div>
+
+        <button onclick="goToGift()">
+            There's Something for My Queen 👑
+        </button>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 5: GIFT BOX
+================================================= -->
+
+<section class="screen" id="giftScreen">
+    <div class="content">
+
+        <div class="eyebrow">
+            A little something for you
+        </div>
+
+        <h1>
+            A Little Something<br>
+            for My Queen 👑
+        </h1>
+
+        <p class="muted">
+            I have kept a little surprise just for you.
+        </p>
+
+        <!-- GIFT BOX -->
+        <div
+            class="gift-stage"
+            id="giftStage"
+            onclick="openGift()"
+        >
+            <div class="gift-bow">🎀</div>
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+        </div>
+
+        <p id="giftInstruction" class="muted">
+            Tap the gift box to open it. 🎁
+        </p>
+
+        <!-- ROMANTIC POEM -->
+        <div class="gift-poem" id="giftPoem" style="display:none;">
+            Not a crown of gold, nor a kingdom of pearls,<br>
+            Just a little gift for the Queen of my world,<br>
+            With a love that grows beyond time. ❤️
+        </div>
+
+        <!-- WATCH REVEAL -->
+        <div id="watchReveal" style="display:none;">
+
+            <div class="watch-reveal-stage">
+                <div class="watch-glow"></div>
+
+                <img
+                    src="watch-cutout.png"
+                    alt="A rose-gold watch for Sowdha"
+                    class="watch-reveal-image"
+                >
+            </div>
+
+            <div class="watch-message">
+                <p class="watch-quote">
+                    One little gift for my greatest Queen.
+
+                    A tiny piece of love today,
+                    and a beautiful reminder that
+                    you deserve all the beautiful things in this world. ❤️
+                </p>
+            </div>
+
+        </div>
+
+        <!-- CONTINUE BUTTON -->
+        <button
+            id="giftContinue"
+            style="display:none; margin-top:20px;"
+            onclick="enterUniverse()"
+        >
+            Discover Your Universe 🌌
+        </button>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 6: YOU'RE MY UNIVERSE
+================================================= -->
+
+<section class="screen" id="universeScreen">
+    <div class="content universe-content">
+
+        <div class="eyebrow">Somewhere between all the stars</div>
+        <h1 class="universe-title">You're My Universe</h1>
+        <p class="universe-subtitle">
+            In a sky full of stars, my heart would still find its way to you.
+        </p>
+
+        <div class="universe-name">SOWDHA</div>
+        <p style="color:#e6d7f5; letter-spacing:2px; font-size:12px;">
+            MY FAVOURITE STAR ✦
+        </p>
+
+        <div class="star-map" aria-label="Tap each glowing star to discover a reason">
+            <button class="universe-star star-1" aria-label="Reason one" onclick="revealUniverseReason(0)">✦</button>
+            <button class="universe-star star-2" aria-label="Reason two" onclick="revealUniverseReason(1)">✧</button>
+            <button class="universe-star star-3" aria-label="Reason three" onclick="revealUniverseReason(2)">✦</button>
+            <button class="universe-star star-4" aria-label="Reason four" onclick="revealUniverseReason(3)">✧</button>
+            <button class="universe-star star-5" aria-label="Reason five" onclick="revealUniverseReason(4)">✦</button>
+            <button class="universe-star star-6" aria-label="Reason six" onclick="revealUniverseReason(5)">✧</button>
+        </div>
+
+        <div class="star-message" id="starMessage" aria-live="polite">
+            <span>Tap a glowing star, my love. Each one holds a little reason. 💫</span>
+        </div>
+
+        <svg class="constellation-heart" id="constellationHeart" viewBox="0 0 220 190" aria-label="A heart-shaped constellation">
+            <path d="M110 164 L37 91 L55 42 L91 35 L110 66 L133 34 L169 43 L185 91 Z
+                     M37 91 L91 35 L110 164 L133 34 L185 91 L110 164
+                     M55 42 L110 66 L169 43" />
+            <g fill="#fff0c9" filter="drop-shadow(0 0 5px #fff)">
+                <circle cx="110" cy="164" r="4"/>
+                <circle cx="37" cy="91" r="3.5"/>
+                <circle cx="55" cy="42" r="3.5"/>
+                <circle cx="91" cy="35" r="3.5"/>
+                <circle cx="110" cy="66" r="4"/>
+                <circle cx="133" cy="34" r="3.5"/>
+                <circle cx="169" cy="43" r="3.5"/>
+                <circle cx="185" cy="91" r="3.5"/>
+            </g>
+        </svg>
+        <p class="constellation-caption" id="constellationCaption" style="display:none;">
+            Every little reason leads to one truth: I choose you. Always. ❤️
+        </p>
+
+        <button class="universe-button" onclick="showScreen('promiseScreen')">
+            One Promise, Beyond the Stars ♾️
+        </button>
+
+        <p class="small-note" style="color:#cfc1e7;">
+            A little melody is playing just for you. 🎶
+        </p>
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 7: A PROMISE FOR FOREVER
+================================================= -->
+
+<section class="screen" id="promiseScreen">
+    <div class="content promise-content">
+
+        <div class="eyebrow">Not just for today, but for every tomorrow</div>
+        <div class="promise-infinity">∞</div>
+        <h1 style="color:#873b67;">A Promise for Forever</h1>
+        <p class="muted">Sowdha, these are the promises I want to keep choosing.</p>
+
+        <div class="promise-card">
+            <h2>My Promises to You ❤️</h2>
+            <p class="promise-intro">Not perfect words. Just promises from my heart.</p>
+
+            <div class="promise-line"><span>♡</span><div>I promise to keep choosing you, not only on the easy days, but through every season of life.</div></div>
+            <div class="promise-line"><span>♡</span><div>I promise to listen to you, respect your feelings, and make space for every dream you carry.</div></div>
+            <div class="promise-line"><span>♡</span><div>I promise to celebrate your happiness, stand beside you through hard moments, and never make you feel alone.</div></div>
+            <div class="promise-line"><span>♡</span><div>I promise to keep finding little ways to make you smile, even when distance stands between us.</div></div>
+            <div class="promise-line"><span>♡</span><div>I promise to keep learning, growing, and building a future where we can make beautiful memories together.</div></div>
+        </div>
+
+        <p class="promise-ending">
+            I can't promise every day will be perfect, Sowdha.<br>
+            But I promise my love will keep showing up.<br>
+            Today, tomorrow, and for all the tomorrows after that. ❤️
+        </p>
+
+        <button class="universe-button promise-button" onclick="goToSecretKey()">
+            Keep This Promise Forever ❤️
+        </button>
+    </div>
+</section>
+
+
+
+
+<!-- =================================================
+     SCREEN 8: SECRET KEY
+================================================= -->
+
+<section class="screen" id="keyScreen">
+    <div class="content">
+
+        <div class="opening-heart">🔐</div>
+
+        <div class="eyebrow">
+            A little secret awaits
+        </div>
+
+        <h1>One Last Lock</h1>
+
+        <p class="muted">
+            Every beautiful surprise has a little secret.
+        </p>
+
+        <p style="margin-top:12px;">
+            Enter the special key to unlock your next surprise, Sowdha.
+        </p>
+
+        <input
+            class="key-input"
+            id="secretKey"
+            type="text"
+            placeholder="ENTER YOUR KEY"
+            autocomplete="off"
+        >
+
+        <br>
+
+        <button onclick="unlockSecret()">
+            Unlock My Surprise ❤️
+        </button>
+
+        <p class="error" id="keyError"></p>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 9: COUNTDOWN
+================================================= -->
+
+<section class="screen" id="countdownScreen">
+    <div class="content">
+
+        <div class="eyebrow">
+            Something beautiful is waiting
+        </div>
+
+        <h1>
+            Not Just Yet,<br>
+            My Queen ❤️
+        </h1>
+
+        <p class="muted">
+            Some surprises are worth waiting for.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <strong id="days">0</strong>
+                <span>Days</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">0</strong>
+                <span>Hours</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">0</strong>
+                <span>Minutes</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">0</strong>
+                <span>Seconds</span>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            Until the moment your next surprise is ready...
+        </p>
+
+        <p style="margin-top:15px; color:#a13e65;">
+            The best surprises are worth the wait... ❤️
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     SCREEN 10: FINAL REVEAL
+================================================= -->
+
+<section class="screen" id="finalScreen">
+    <div class="content">
+
+        <div class="opening-heart heart">♥</div>
+
+        <div class="eyebrow">
+            The moment has arrived
+        </div>
+
+        <h1>
+            For You,<br>
+            My Beautiful Sowdha
+        </h1>
+
+        <p style="font-size:18px; margin:20px auto; max-width:500px;">
+            This is a little reminder that you are loved,
+            cherished, and celebrated. Some gifts are wrapped
+            in paper, but the most meaningful ones are wrapped in love.
+        </p>
+
+        <p class="muted">
+            Your surprise is waiting for you in the real world. ❤️
+        </p>
+
+        <div class="sparkles" style="margin-top:28px;">
+            ✨ 💗 ✨
+        </div>
+
+        <h2 style="color:#a8325b;">
+            Happy Birthday, My Queen!
+        </h2>
+
+    </div>
+</section>
+
+
+<!-- =================================================
+     JAVASCRIPT
+================================================= -->
+
+<script>
+
+/* SCREEN NAVIGATION */
+
+const COUNTDOWN_LOCK_KEY = 'sowdha_countdown_locked_v1';
+const COUNTDOWN_NOTICE_KEY = 'sowdha_final_notice_sent_v1';
+
+function isCountdownLocked() {
+    return localStorage.getItem(COUNTDOWN_LOCK_KEY) === 'true';
+}
+
+function showScreen(screenId) {
+
+    // Once unlocked, keep the website on the countdown/final screen.
+    if (isCountdownLocked() &&
+        screenId !== 'countdownScreen' &&
+        screenId !== 'finalScreen') {
+        screenId = 'countdownScreen';
+    }
+
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(screenId).classList.add('active');
+
+    if (screenId !== 'universeScreen' && screenId !== 'promiseScreen') {
+        stopUniverseMusic();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+
+/* =================================================
+   BIRTHDAY SONG
+================================================= */
+
+const birthdaySong = document.getElementById('birthdaySong');
+
+/* ORIGINAL SOFT ROMANTIC INSTRUMENTAL FOR THE UNIVERSE + PROMISE SCREENS */
+let universeAudioContext = null;
+let universeMusicTimer = null;
+let universeMusicNodes = [];
+
+function startUniverseMusic() {
+    if (universeAudioContext) return;
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    universeAudioContext = new AudioContextClass();
+
+    const master = universeAudioContext.createGain();
+    master.gain.value = 0.0001;
+    master.connect(universeAudioContext.destination);
+    master.gain.setTargetAtTime(0.12, universeAudioContext.currentTime, 1.2);
+
+    // Soft sustained chord bed.
+    [130.81, 164.81, 196.00, 246.94].forEach((frequency, index) => {
+        const oscillator = universeAudioContext.createOscillator();
+        const gain = universeAudioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        gain.gain.value = index === 0 ? 0.12 : 0.055;
+        oscillator.connect(gain);
+        gain.connect(master);
+        oscillator.start();
+        universeMusicNodes.push(oscillator, gain);
+    });
+
+    // A gentle, repeating original arpeggio.
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+    let noteIndex = 0;
+
+    function playSoftNote() {
+        if (!universeAudioContext) return;
+
+        const now = universeAudioContext.currentTime;
+        const note = universeAudioContext.createOscillator();
+        const envelope = universeAudioContext.createGain();
+
+        note.type = 'sine';
+        note.frequency.value = notes[noteIndex % notes.length];
+        envelope.gain.setValueAtTime(0.0001, now);
+        envelope.gain.exponentialRampToValueAtTime(0.075, now + 0.12);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+        note.connect(envelope);
+        envelope.connect(master);
+        note.start(now);
+        note.stop(now + 1.4);
+
+        universeMusicNodes.push(note, envelope);
+        noteIndex++;
+    }
+
+    playSoftNote();
+    universeMusicTimer = setInterval(playSoftNote, 850);
+    universeAudioContext.resume().catch(() => {});
+}
+
+function stopUniverseMusic() {
+    if (universeMusicTimer) {
+        clearInterval(universeMusicTimer);
+        universeMusicTimer = null;
+    }
+
+    if (universeAudioContext) {
+        const contextToClose = universeAudioContext;
+        universeAudioContext = null;
+        universeMusicNodes = [];
+        contextToClose.close().catch(() => {});
+    }
+}
+
+function enterUniverse() {
+    showScreen('universeScreen');
+    startUniverseMusic();
+}
+
+const universeReasons = [
+    "Your smile can make an ordinary day feel like the most beautiful one.",
+    "I love the kindness and warmth you bring into the little things.",
+    "Your dreams matter to me, and I will always want to see you shine.",
+    "Even from far away, you have a way of making my heart feel at home.",
+    "Your laughter is one of my favourite sounds in this whole universe.",
+    "Most of all, I love you simply because you are you, Sowdha. ❤️"
+];
+
+const universeReasonsSeen = new Set();
+
+function revealUniverseReason(index) {
+    const message = document.getElementById('starMessage');
+    if (index < 0 || index >= universeReasons.length) return;
+
+    universeReasonsSeen.add(index);
+    message.innerHTML = '<span>' + universeReasons[index] + '</span>';
+
+    if (universeReasonsSeen.size === universeReasons.length) {
+        document.getElementById('constellationHeart').classList.add('visible');
+        document.getElementById('constellationCaption').style.display = 'block';
+    }
+}
+
+function goToCake() {
+
+    showScreen('cakeScreen');
+
+    birthdaySong.currentTime = 0;
+
+    birthdaySong.play()
+        .then(() => {
+
+            document.getElementById('musicStatus').textContent =
+                '🎵 Happy birthday, my beautiful Sowdha! ❤️';
+
+        })
+        .catch(error => {
+
+            document.getElementById('musicStatus').textContent =
+                'Please check that the birthday song file is beside index.html.';
+
+            console.error('Birthday song error:', error);
+
+        });
+
+}
+
+
+/* =================================================
+   STAGE 1: BLOW OUT CANDLES
+================================================= */
+
+let candlesBlown = false;
+let cakeHasBeenCut = false;
+
+function blowCandles() {
+
+    if (candlesBlown) return;
+
+    candlesBlown = true;
+
+    const cakeArea = document.getElementById('cakeArea');
+
+    cakeArea.classList.add('candles-out');
+
+    document.getElementById('cakeCaption').textContent =
+        'Wish made! All your candles are out, Sowdha! ❤️';
+
+    document.getElementById('blowButton').style.display = 'none';
+
+    setTimeout(() => {
+
+        document.getElementById('cutCakeButton').style.display =
+            'inline-block';
+
+        document.getElementById('cakeCaption').textContent =
+            'Now comes the sweetest part... Time to cut your cake! 🎂';
+
+    }, 1000);
+
+}
+
+/* BIRTHDAY CELEBRATION BLAST */
+
+function celebrateCakeCut() {
+
+    const burst = document.createElement('div');
+    burst.className = 'celebration-pop';
+
+    const items = [
+        { emoji: '🎈', type: 'balloon', count: 8 },
+        { emoji: '🎉', type: 'popper', count: 8 },
+        { emoji: '🎊', type: 'confetti', count: 18 },
+        { emoji: '✨', type: 'sparkle', count: 16 }
+    ];
+
+    items.forEach(item => {
+
+        for (let i = 0; i < item.count; i++) {
+
+            const sticker = document.createElement('span');
+
+            sticker.textContent = item.emoji;
+            sticker.classList.add(item.type);
+
+            const fromLeft = Math.random() < 0.5;
+
+            sticker.classList.add(
+                fromLeft ? 'from-left' : 'from-right'
+            );
+
+            sticker.style.top = Math.random() * 12 + '%';
+
+            const direction = fromLeft ? 1 : -1;
+
+            sticker.style.setProperty(
+                '--moveX',
+                direction * (100 + Math.random() * 350) + 'px'
+            );
+
+            sticker.style.setProperty(
+                '--moveY',
+                (150 + Math.random() * 450) + 'px'
+            );
+
+            sticker.style.fontSize =
+                (22 + Math.random() * 28) + 'px';
+
+            sticker.style.animationDelay =
+                Math.random() * 0.5 + 's';
+
+            burst.appendChild(sticker);
+        }
+    });
+
+    document.body.appendChild(burst);
+
+    setTimeout(() => burst.remove(), 4500);
+}
+
+/* =================================================
+   STAGE 2: ANIMATED KNIFE AND CAKE CUTTING
+================================================= */
+
+
+function cutCake() {
+    if (!candlesBlown || cakeHasBeenCut) return;
+
+    cakeHasBeenCut = true;
+
+    const cakeArea = document.getElementById('cakeArea');
+    const plate = document.getElementById('servingPlate');
+    const slice = document.getElementById('servedSlice');
+    const overlay = document.getElementById('cakeFocusOverlay');
+    const afterCake = document.getElementById('afterCake');
+
+    document.getElementById('cutCakeButton').style.display = 'none';
+
+    document.getElementById('cakeCaption').textContent =
+        'A special cake-cutting moment for you, Sowdha! ❤️';
+
+    cakeArea.classList.add('knife-cutting');
+
+celebrateCakeCut();
+    // Cut the cake
+    setTimeout(() => {
+        cakeArea.classList.add('cake-cut');
+    }, 850);
+
+    // Serve the slice
+    setTimeout(() => {
+        cakeArea.classList.add('plate-served');
+        celebrateCakeCut();
+
+        document.getElementById('cakeCaption').textContent =
+            'A special slice, served just for my Queen! 👑';
+    }, 2400);
+
+    // Blur the background and zoom in on plate + slice
+    setTimeout(() => {
+       document.getElementById('cakeScreen')
+    .classList.add('cinematic-blur');
+        plate.classList.add('cinematic-zoom');
+        slice.classList.add('cinematic-zoom');
+    }, 3700);
+
+    // Pop the slice up while keeping the plate zoomed
+    setTimeout(() => {
+        slice.classList.remove('cinematic-zoom');
+        slice.classList.add('cinematic-pop');
+    }, 5300);
+
+    // Restore the background and reveal the letter button
+    setTimeout(() => {
+        document.getElementById('cakeScreen')
+    .classList.remove('cinematic-blur');
+
+        document.getElementById('servedMessage').classList.add('show');
+
+        document.getElementById('cakeCaption').textContent =
+            'Every little sweetness is for you, Sowdha! 💗';
+
+        afterCake.style.display = 'block';
+    }, 6600);
+}
+
+/* =================================================
+   MOVE TO LETTER AND STOP MUSIC
+================================================= */
+
+function goToLetter() {
+
+    birthdaySong.pause();
+    birthdaySong.currentTime = 0;
+
+    showScreen('letterScreen');
+
+    setTimeout(() => {
+        startLetterTyping();
+    }, 500);
+}
+
+/* ROMANTIC LETTER – REAL TYPING EFFECT */
+
+let letterAlreadyTyped = false;
+
+async function startLetterTyping() {
+
+    if (letterAlreadyTyped) return;
+
+    letterAlreadyTyped = true;
+
+    const letter = document.querySelector('#letterScreen .letter');
+
+    const walker = document.createTreeWalker(
+        letter,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const textNodes = [];
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+
+        if (node.nodeValue.trim().length > 0) {
+            textNodes.push({
+                node: node,
+                text: node.nodeValue
+            });
+
+            node.nodeValue = '';
+        }
+    }
+
+    for (const item of textNodes) {
+
+        for (const character of item.text) {
+
+            item.node.nodeValue += character;
+
+            if (character.trim() !== '') {
+                await new Promise(resolve => setTimeout(resolve, 28));
+            }
+        }
+    }
+}
+
+
+/* =================================================
+   GIFT BOX
+================================================= */
+
+function goToGift() {
+
+    showScreen('giftScreen');
+
+}
+
+let giftOpened = false;
+
+function openGift() {
+
+    const giftStage = document.getElementById('giftStage');
+
+    if (giftStage.dataset.opened === 'true') return;
+
+    giftStage.dataset.opened = 'true';
+
+    giftStage.classList.add('gift-open');
+
+    document.getElementById('giftInstruction').textContent =
+        'A little surprise, chosen with love for you... ❤️';
+
+    // Show the romantic poem
+    setTimeout(() => {
+        document.getElementById('giftPoem').style.display = 'block';
+    }, 700);
+
+    // Reveal the watch
+    setTimeout(() => {
+        const watchReveal = document.getElementById('watchReveal');
+
+        watchReveal.style.display = 'block';
+
+        requestAnimationFrame(() => {
+            watchReveal.classList.add('watch-visible');
+        });
+    }, 1700);
+
+    // Show the final button after the watch animation
+    setTimeout(() => {
+        document.getElementById('giftContinue').style.display =
+            'inline-block';
+    }, 3900);
+
+}
+
+
+/* =================================================
+   SECRET KEY SCREEN NAVIGATION
+================================================= */
+
+function goToSecretKey() {
+    showScreen('keyScreen');
+    document.getElementById('secretKey').value = '';
+    document.getElementById('keyError').textContent = '';
+    setTimeout(() => document.getElementById('secretKey').focus(), 250);
+}
+
+/* =================================================
+   SECRET KEY
+================================================= */
+
+function unlockSecret() {
+
+    const enteredKey =
+        document.getElementById('secretKey').value.trim();
+
+    if (enteredKey.toUpperCase() === '7V-29Q') {
+
+        document.getElementById('keyError').textContent = '';
+
+        // Save the unlock permanently in this browser. Refreshing or
+        // reopening the page will return directly to the countdown.
+        localStorage.setItem(COUNTDOWN_LOCK_KEY, 'true');
+
+        // Ask permission now, while the user is actively pressing the button.
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        showScreen('countdownScreen');
+
+        updateCountdown();
+
+    } else {
+
+        document.getElementById('keyError').textContent =
+            'That is not the right key, my Queen. Try again. ❤️';
+
+    }
+
+}
+
+// Allow Sowdha to unlock the surprise by pressing Enter.
+document.getElementById('secretKey').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        unlockSecret();
+    }
+});
+
+
+/* =================================================
+   COUNTDOWN TO 27 NOVEMBER 2027
+================================================= */
+
+const targetDate = new Date('2027-11-27T00:00:00+05:30');
+
+function sendFinalTimeNotification() {
+
+    if (localStorage.getItem(COUNTDOWN_NOTICE_KEY) === 'true') return;
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Your surprise is ready ❤️', {
+            body: 'The wait is over. Open the website to see your surprise.',
+            icon: 'cake-background.png'
+        });
+        localStorage.setItem(COUNTDOWN_NOTICE_KEY, 'true');
+    }
+}
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const difference = targetDate - now;
+
+    if (difference <= 0) {
+
+        showScreen('finalScreen');
+        sendFinalTimeNotification();
+
+        return;
+
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById('days').textContent = days;
+
+    document.getElementById('hours').textContent = hours;
+
+    document.getElementById('minutes').textContent = minutes;
+
+    document.getElementById('seconds').textContent = seconds;
+
+}
+
+setInterval(() => {
+
+    if (
+        document.getElementById('countdownScreen')
+            .classList.contains('active')
+    ) {
+
+        updateCountdown();
+
+    }
+
+}, 1000);
+
+
+/* =================================================
+   FLOATING HEARTS
+================================================= */
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'floating-heart';
+
+    heart.textContent = Math.random() > .5 ? '♥' : '♡';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize =
+        (14 + Math.random() * 22) + 'px';
+
+    heart.style.animationDuration =
+        (7 + Math.random() * 6) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 13000);
+
+}
+
+setInterval(createHeart, 1100);
+
+// Restore the locked countdown (or final reveal) after refresh/reopening.
+if (isCountdownLocked()) {
+    const remaining = targetDate.getTime() - Date.now();
+    showScreen(remaining <= 0 ? 'finalScreen' : 'countdownScreen');
+    updateCountdown();
+}
+
+</script>
+
+</body>
+</html>
