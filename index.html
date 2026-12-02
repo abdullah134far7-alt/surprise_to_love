@@ -1818,6 +1818,587 @@ button:disabled {
     .promise-card { padding: 22px 18px; }
 }
 
+
+/* =================================================
+   A MELODY OF US — RATHINAMO LYRICS
+================================================= */
+#melodyScreen {
+    position: relative;
+    overflow: hidden;
+    color: #fff7fb;
+    background:
+        radial-gradient(circle at 18% 18%, #713c70 0, transparent 35%),
+        radial-gradient(circle at 85% 78%, #8d426c 0, transparent 38%),
+        linear-gradient(145deg, #1d142c, #3b1d39 55%, #20162f);
+}
+#melodyScreen .content { max-width: 900px; }
+
+#melodyScreen::before {
+    content: "♪";
+    position: absolute;
+    top: 7%;
+    right: 8%;
+    color: #ffffff0d;
+    font-size: clamp(150px, 35vw, 330px);
+    font-family: Georgia, serif;
+    pointer-events: none;
+}
+.melody-content {
+    width: min(100%, 760px);
+    position: relative;
+    z-index: 1;
+    padding: 22px 0;
+}
+.melody-eyebrow { color: #f3c9df; }
+.melody-title {
+    color: #fff0f7;
+    text-shadow: 0 0 18px #ffb6d766, 0 0 42px #d77ab355;
+}
+.melody-intro {
+    color: #ead4e3;
+    max-width: 560px;
+    margin: 0 auto 22px;
+}
+.melody-player {
+    width: min(100%, 680px);
+    margin: 26px auto 20px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 20px;
+    text-align: left;
+    border: 1px solid #f7d6e477;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #ffffff1c, #ffffff09);
+    box-shadow: 0 18px 48px #09061155, inset 0 1px #ffffff20;
+    backdrop-filter: blur(16px);
+}
+.melody-record {
+    grid-row: span 3;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: repeating-radial-gradient(circle, #241a2c 0 3px, #403044 4px 5px, #211827 6px 8px);
+    box-shadow: 0 5px 20px #08061188;
+    position: relative;
+}
+.melody-record::after {
+    content: "♥";
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #542b48;
+    background: #f2c5d8;
+    font-size: 13px;
+}
+.melody-player.playing .melody-record { animation: melodySpin 4s linear infinite; }
+@keyframes melodySpin { to { transform: rotate(360deg); } }
+.melody-track-title {
+    color: #ffe7f2;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 0 0 3px;
+}
+.melody-track-subtitle { color: #e8cddd; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+.melody-player audio { width: 100%; height: 40px; }
+.melody-player-note {
+    grid-column: 2;
+    color: #f4d8e9;
+    font-size: 13px;
+    margin: 0;
+}
+.lyric-line {
+    padding: 9px 8px;
+    margin: 3px 0;
+    border-radius: 10px;
+    color: #bca9bb;
+    font-size: clamp(15px, 3.3vw, 19px);
+    line-height: 1.7;
+    transition: color .35s ease, background .35s ease, transform .35s ease, opacity .35s ease;
+    opacity: .66;
+}
+.lyric-line.active {
+    color: #fff4c9;
+    background: transparent;
+    box-shadow: inset 3px 0 #f4bfd8;
+    opacity: 1;
+    transform: scale(1.015);
+    text-shadow: 0 0 15px #ffb9d966;
+}
+.lyric-line.past { color: #d5b8ca; opacity: .82; }
+.lyric-line.instrumental {
+    color: #e8b9d4;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+.melody-progress {
+    height: 4px;
+    width: min(100%, 560px);
+    margin: 14px auto 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff25;
+}
+.melody-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e88ab2, #ffe3a8);
+}
+.melody-next {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #b65b88, #74416f);
+}
+@media (max-width: 520px) {
+    .melody-player { grid-template-columns: 58px minmax(0, 1fr); gap: 7px 13px; padding: 16px 14px; border-radius: 20px; }
+    .melody-record { width: 56px; height: 56px; }
+    .melody-record::after { width: 19px; height: 19px; font-size: 10px; }
+    .melody-track-title { font-size: 19px; }
+    .melody-player audio { height: 36px; }
+    .melody-player-note { grid-column: 1 / -1; text-align: center; }
+    .lyrics-panel { max-height: 40vh; padding: 10px 8px; }
+    .lyric-line { padding: 8px 5px; }
+}
+
+/* Hide lyrics during instrumental intro */
+#lyricsPanel.is-instrumental .lyric-line {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Show lyrics when vocals begin */
+#lyricsPanel:not(.is-instrumental) .lyric-line {
+    visibility: visible;
+}
+
+.modern-music-player {
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(65, 35, 72, 0.92),
+        rgba(30, 24, 48, 0.96)
+    );
+    box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+    backdrop-filter: blur(20px);
+}
+
+.music-cover {
+    width: 135px;
+    height: 135px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.vinyl-disc {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #28202e 0px,
+            #28202e 3px,
+            #413449 4px,
+            #17131e 6px
+        );
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+}
+
+.vinyl-center {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 21px;
+    background: linear-gradient(135deg, #f09ac1, #8d5ba5);
+    border: 4px solid #302536;
+}
+
+.vinyl-disc.playing {
+    animation: vinylSpin 5s linear infinite;
+}
+
+@keyframes vinylSpin {
+    to { transform: rotate(360deg); }
+}
+
+.music-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.music-top h2 {
+    margin: 0;
+    color: #fff1fa;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.music-top p {
+    margin: 7px 0 0;
+    color: #c9aecb;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.music-heart {
+    color: #ff83b9;
+    font-size: 25px;
+}
+
+.music-controls {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.music-play-btn {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f39ac5, #b875d5);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+.music-play-btn:hover {
+    transform: scale(1.09);
+}
+
+.music-progress-area {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+}
+
+.music-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    color: #d5c5d8;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#musicSeek {
+    display: block;
+    width: 100%;
+    height: 5px;
+    margin: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+#musicSeek {
+    width: 100%;
+    height: 5px;
+    border-radius: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #ef94c0, #a976d3);
+    outline: none;
+    cursor: pointer;
+}
+
+#musicSeek::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+#musicSeek::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.music-footer {
+    margin: 17px 0 0;
+    color: #cdb8d1;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .music-controls {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .music-cover {
+        width: 85px;
+        height: 85px;
+    }
+
+    .vinyl-disc {
+        width: 82px;
+        height: 82px;
+    }
+
+    .vinyl-center {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .music-top h2 {
+        font-size: 21px;
+    }
+
+    .music-top p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .music-controls {
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .music-play-btn {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* ===== ANIMATED RATHINAMO BACKGROUND ===== */
+
+#melodyScreen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 105, 180, .20), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(155, 95, 255, .22), transparent 40%),
+        linear-gradient(135deg, #160e25, #321638, #171329, #291332);
+
+    background-size: 200% 200%;
+    animation: melodyAurora 14s ease-in-out infinite alternate;
+}
+
+@keyframes melodyAurora {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
+/* Moving pink and purple glow */
+
+#melodyScreen::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    left: -100px;
+    border-radius: 50%;
+    background: rgba(255, 105, 180, .22);
+    filter: blur(90px);
+    animation: floatingGlow 9s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#melodyScreen::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -120px;
+    bottom: -120px;
+    border-radius: 50%;
+    background: rgba(157, 100, 255, .22);
+    filter: blur(100px);
+    animation: floatingGlow 12s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes floatingGlow {
+    0% {
+        transform: translate(0, 0) scale(.85);
+        opacity: .5;
+    }
+    100% {
+        transform: translate(100px, 80px) scale(1.25);
+        opacity: 1;
+    }
+}
+
+/* Twinkling star particles */
+
+#melodyScreen .modern-music-player,
+#melodyScreen .lyrics-panel {
+    position: relative;
+    z-index: 1;
+}
+
+#melodyScreen .modern-music-player {
+    animation: playerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes playerGlow {
+    from {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+    }
+    to {
+        box-shadow:
+            0 15px 45px rgba(255, 105, 180, .16),
+            0 0 25px rgba(170, 100, 255, .12);
+    }
+}
+
+/* Floating sparkle effect */
+
+#melodyScreen .music-footer {
+    animation: softPulse 3s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        opacity: .65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Floating hearts and stars */
+#melodyScreen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.romantic-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.romantic-particles span {
+    position: absolute;
+    bottom: -50px;
+    left: var(--left, 50%);
+    color: #ff9bcf;
+    opacity: 0;
+    font-size: var(--size, 20px);
+    animation: floatRomantic var(--duration, 12s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    text-shadow: 0 0 12px rgba(255, 120, 190, .8);
+}
+
+.romantic-particles span:nth-child(1)  { --left: 5%;  --size: 20px; --duration: 13s; --delay: 0s; }
+.romantic-particles span:nth-child(2)  { --left: 14%; --size: 13px; --duration: 10s; --delay: 2s; color: #fff0c9; }
+.romantic-particles span:nth-child(3)  { --left: 23%; --size: 17px; --duration: 15s; --delay: 4s; }
+.romantic-particles span:nth-child(4)  { --left: 32%; --size: 12px; --duration: 11s; --delay: 1s; color: #fff0c9; }
+.romantic-particles span:nth-child(5)  { --left: 41%; --size: 23px; --duration: 14s; --delay: 5s; }
+.romantic-particles span:nth-child(6)  { --left: 50%; --size: 14px; --duration: 12s; --delay: 3s; color: #fff0c9; }
+.romantic-particles span:nth-child(7)  { --left: 59%; --size: 19px; --duration: 16s; --delay: 2s; }
+.romantic-particles span:nth-child(8)  { --left: 68%; --size: 12px; --duration: 11s; --delay: 6s; color: #fff0c9; }
+.romantic-particles span:nth-child(9)  { --left: 77%; --size: 21px; --duration: 14s; --delay: 1s; }
+.romantic-particles span:nth-child(10) { --left: 86%; --size: 15px; --duration: 12s; --delay: 4s; color: #fff0c9; }
+.romantic-particles span:nth-child(11) { --left: 94%; --size: 20px; --duration: 15s; --delay: 3s; }
+.romantic-particles span:nth-child(12) { --left: 18%; --size: 11px; --duration: 17s; --delay: 8s; color: #fff0c9; }
+.romantic-particles span:nth-child(13) { --left: 72%; --size: 18px; --duration: 13s; --delay: 7s; }
+.romantic-particles span:nth-child(14) { --left: 45%; --size: 13px; --duration: 16s; --delay: 9s; color: #fff0c9; }
+.romantic-particles span:nth-child(15) { --left: 90%; --size: 22px; --duration: 18s; --delay: 5s; }
+
+@keyframes floatRomantic {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: .8;
+    }
+    50% {
+        transform: translate3d(25px, -50vh, 0) rotate(25deg);
+        opacity: .65;
+    }
+    85% {
+        opacity: .5;
+    }
+    100% {
+        transform: translate3d(-20px, -110vh, 0) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+/* Keep your player and lyrics above the particles */
+#melodyScreen .modern-music-player,
+#melodyScreen .lyrics-panel {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .romantic-particles span {
+        animation: none;
+        display: none;
+    }
+}
+
+#melodyScreen {
+    background:
+        linear-gradient(rgba(20, 5, 35, 0.45), rgba(20, 5, 35, 0.65)),
+        url("rathinamo-background.png") center center / cover no-repeat fixed;
+    position: relative;
+    overflow: hidden;
+}
 </style>
 </head>
 
@@ -1829,6 +2410,7 @@ button:disabled {
     src="the_mountain-happy-birthday-508020.mp3"
     preload="auto">
 </audio>
+
 
 <!-- =================================================
      SCREEN 1: SUSPENSE OPENING
@@ -2358,17 +2940,138 @@ button:disabled {
             Today, tomorrow, and for all the tomorrows after that. ❤️
         </p>
 
-        <button class="universe-button promise-button" onclick="goToSecretKey()">
-            Keep This Promise Forever ❤️
+        <button class="universe-button promise-button" onclick="goToMelody()">
+            Let This Melody Say the Rest 🎵
         </button>
     </div>
 </section>
 
 
+<!-- =================================================
+     SCREEN 8: A MELODY OF US
+================================================= -->
+<section class="screen" id="melodyScreen">
+    <div class="content melody-content">
+        <div class="eyebrow melody-eyebrow">A little melody, chosen from my heart</div>
+        <h1 class="melody-title">A Melody of Us ♫</h1>
+        <p class="melody-intro">
+            Some feelings are difficult to put into words.
+            So I chose a song to say a little more. ❤️
+        </p>
+
+        <div class="modern-music-player">
+
+    <div class="music-cover">
+        <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-center">♫</div>
+        </div>
+    </div>
+
+    <div class="music-details">
+        <div class="music-top">
+            <div>
+                <h2>Rathinamo</h2>
+                <p>A MELODY CHOSEN FOR YOU</p>
+            </div>
+            <span class="music-heart">♥</span>
+        </div>
+
+        <audio id="rathinamoPlayer" preload="metadata">
+            <source src="Rathinamo.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="music-controls">
+            <button id="musicPlayBtn" class="music-play-btn" aria-label="Play">
+                ▶
+            </button>
+
+            <div class="music-progress-area">
+                <div class="music-time">
+                    <span id="musicCurrentTime">0:00</span>
+                    <span id="musicDuration">0:00</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="musicSeek"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Song progress"
+                >
+            </div>
+        </div>
+
+        <p class="music-footer">A little melody, just for you. 💗</p>
+    </div>
+
+</div>
+<div class="romantic-particles" aria-hidden="true">
+    <span>♡</span>
+    <span>✦</span>
+    <span>♥</span>
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>♥</span>
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>♥</span>
+    <span>✧</span>
+    <span>♡</span>
+    <span>✦</span>
+    <span>♥</span>
+</div>
+
+       <div class="lyrics-panel" id="lyricsPanel" aria-live="polite">
+
+    <!-- VERSE 1 -->
+    <div class="lyric-line" data-time="41">உன்னாலே வாழ்கிறேன், தன்னாலே ஆடினேன்</div>
+    <div class="lyric-line" data-time="50">உன் கண்ணாலே சாகிறேன் உயிரே, உயிரே</div>
+    <div class="lyric-line" data-time="58">வானம் தூறும் பூமழை, அதில் ஆட வா என் தேநிறை</div>
+    <div class="lyric-line" data-time="66">பாவை பார்க்கும் பார்வையில் இறந்தேன், பிறந்தேன்</div>
+
+    <!-- CHORUS 1 -->
+    <div class="lyric-line" data-time="75">ரத்தினமோ முத்தினமோ, ஒன் கண்ணே முந்திவரும்</div>
+    <div class="lyric-line" data-time="79">மந்திரமோ சங்கீதமோ, ஒன் சொல்லே பாடி வரும்</div>
+    <div class="lyric-line" data-time="83">நீ சந்திரனோ சூரியனோ, என் நெஞ்சம் திண்டாடும்</div>
+    <div class="lyric-line" data-time="87">அந்த ஆதியனின் கட்டளையும் ஒன் இச்ச வென்றாடும்</div>
+
+    <!-- VERSE 2 -->
+    <div class="lyric-line" data-time="113">நாள்தோறும் என் காதோரோம்</div>
+    <div class="lyric-line" data-time="116">ஒன் கொரல் கேட்கணும், எச பாடணும்</div>
+    <div class="lyric-line" data-time="121">இதழோடு நாம் இதழ் ஏற்கணும்</div>
+    <div class="lyric-line" data-time="125">இரவோடு நாம் இரவாகணும்</div>
+    <div class="lyric-line" data-time="129">என் மோகோயெல்லாம் கொட்டி தீர</div>
+    <div class="lyric-line" data-time="132">ஒன் நச்ச பார்வ என்ன கொல்ல</div>
+    <div class="lyric-line" data-time="137">திண்டாடுறன், கொண்டாடுறன் உன்னாலத்தான்</div>
+
+    <!-- FINAL CHORUS -->
+    <div class="lyric-line" data-time="147">ரத்தினமே முத்தினமே, ஒன்கூட நானும் வரும்</div>
+    <div class="lyric-line" data-time="151">மந்திரமே சங்கீதமே, ஒன் சொல்லே பாடி வரும்</div>
+    <div class="lyric-line" data-time="156">நீ சந்திரனோ சூரியனோ, என் நெஞ்சம் திண்டாடும்</div>
+    <div class="lyric-line" data-time="160">அந்த ஆதியனின் கட்டளையும், ஒன் இச்ச வென்றாடும்</div>
+
+    <!-- REPEATED CHORUS -->
+    <div class="lyric-line" data-time="164">ரத்தினமே முத்தினமே, ஒன்கூட நானும் வரும்</div>
+    <div class="lyric-line" data-time="169">மந்திரமே சங்கீதமே, ஒன் சொல்லே பாடி வரும்</div>
+    <div class="lyric-line" data-time="173">நீ சந்திரனோ சூரியனோ, என் நெஞ்சம் திண்டாடும்</div>
+    <div class="lyric-line" data-time="177">அந்த ஆதியனின் கட்டளையும், ஒன் இச்ச வென்றாடும்</div>
+
+</div>
+        <p style="color:#f5dce9; font-family:'Playfair Display',serif; font-style:italic; font-size:19px; margin:16px auto;">
+            Every note carries a little piece of my heart. ❤️
+        </p>
+        <button class="melody-next" onclick="goToSecretKey()">
+            Continue to Your Little Secret ❤️
+        </button>
+    </div>
+</section>
 
 
 <!-- =================================================
-     SCREEN 8: SECRET KEY
+     SCREEN 9: SECRET KEY
 ================================================= -->
 
 <section class="screen" id="keyScreen">
@@ -2411,7 +3114,7 @@ button:disabled {
 
 
 <!-- =================================================
-     SCREEN 9: COUNTDOWN
+     SCREEN 10: COUNTDOWN
 ================================================= -->
 
 <section class="screen" id="countdownScreen">
@@ -2467,7 +3170,7 @@ button:disabled {
 
 
 <!-- =================================================
-     SCREEN 10: FINAL REVEAL
+     SCREEN 11: FINAL REVEAL
 ================================================= -->
 
 <section class="screen" id="finalScreen">
@@ -2538,6 +3241,11 @@ function showScreen(screenId) {
 
     if (screenId !== 'universeScreen' && screenId !== 'promiseScreen') {
         stopUniverseMusic();
+    }
+
+    // Stop the song whenever the visitor leaves the melody section.
+    if (screenId !== 'melodyScreen') {
+        stopRathinamo();
     }
 
     window.scrollTo({
@@ -2952,6 +3660,189 @@ function openGift() {
 
 }
 
+
+/* =================================================
+   A MELODY OF US — SONG AND SYNCHRONIZED LYRICS
+================================================= */
+
+const rathinamoPlayer = document.getElementById('rathinamoPlayer');
+const melodyLines = Array.from(document.querySelectorAll('#lyricsPanel .lyric-line'));
+let melodySyncTimer = null;
+
+function stopRathinamo() {
+    if (melodySyncTimer) {
+        clearInterval(melodySyncTimer);
+        melodySyncTimer = null;
+    }
+    if (rathinamoPlayer) {
+        rathinamoPlayer.pause();
+        rathinamoPlayer.currentTime = 0;
+    }
+    melodyLines.forEach(line => line.classList.remove('active', 'past'));
+    const fill = document.getElementById('melodyProgressFill');
+    if (fill) fill.style.width = '0%';
+}
+
+function goToMelody() {
+    showScreen('melodyScreen');
+    if (!rathinamoPlayer) return;
+
+    rathinamoPlayer.currentTime = 0;
+    document.getElementById('melodyStatus').textContent =
+        'Your song is ready. Press play whenever you are ready. ❤️';
+
+    // Playback begins after this button click, which is allowed by browser audio rules.
+    rathinamoPlayer.play().then(() => {
+        document.getElementById('melodyStatus').textContent =
+            'A little melody, just for you. ❤️';
+    }).catch(() => {
+        document.getElementById('melodyStatus').textContent =
+            'Press the play button to start the song. 🎶';
+    });
+}
+
+function syncMelodyLyrics() {
+    const audio = document.getElementById("rathinamoPlayer");
+    const panel = document.getElementById("lyricsPanel");
+    const lines = document.querySelectorAll("#lyricsPanel .lyric-line");
+
+    if (!audio || !panel || lines.length === 0) return;
+
+    const currentTime = audio.currentTime;
+
+    // Get the starting time of the first lyric
+    const firstLyricTime = Number(lines[0].dataset.time);
+
+    // Hide ALL lyrics before singing starts
+    if (currentTime < firstLyricTime) {
+        panel.classList.add("is-instrumental");
+
+        lines.forEach(line => {
+            line.classList.remove("active");
+        });
+
+        return;
+    }
+
+    // Show lyrics when singing begins
+    panel.classList.remove("is-instrumental");
+
+    let activeIndex = -1;
+
+    lines.forEach((line, index) => {
+        const lyricTime = Number(line.dataset.time);
+
+        if (currentTime >= lyricTime) {
+            activeIndex = index;
+        }
+
+        line.classList.remove("active");
+    });
+
+    // Highlight the currently sung line
+    if (activeIndex !== -1) {
+        const activeLine = lines[activeIndex];
+        activeLine.classList.add("active");
+
+        activeLine.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+const melodyAudio = document.getElementById("rathinamoPlayer");
+const musicPlayBtn = document.getElementById("musicPlayBtn");
+const musicSeek = document.getElementById("musicSeek");
+const musicCurrentTime = document.getElementById("musicCurrentTime");
+const musicDuration = document.getElementById("musicDuration");
+const vinylDisc = document.getElementById("vinylDisc");
+
+function formatMusicTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remaining).padStart(2, "0")}`;
+}
+
+musicPlayBtn.addEventListener("click", async () => {
+    if (melodyAudio.paused) {
+        try {
+            await melodyAudio.play();
+        } catch (error) {
+            console.error("Unable to play audio:", error);
+        }
+    } else {
+        melodyAudio.pause();
+    }
+});
+
+melodyAudio.addEventListener("play", () => {
+    musicPlayBtn.textContent = "Ⅱ";
+    musicPlayBtn.setAttribute("aria-label", "Pause");
+    vinylDisc.classList.add("playing");
+});
+
+melodyAudio.addEventListener("pause", () => {
+    musicPlayBtn.textContent = "▶";
+    musicPlayBtn.setAttribute("aria-label", "Play");
+    vinylDisc.classList.remove("playing");
+});
+
+melodyAudio.addEventListener("loadedmetadata", () => {
+    musicDuration.textContent = formatMusicTime(melodyAudio.duration);
+});
+
+melodyAudio.addEventListener("timeupdate", () => {
+    musicCurrentTime.textContent = formatMusicTime(melodyAudio.currentTime);
+
+    if (Number.isFinite(melodyAudio.duration) && melodyAudio.duration > 0) {
+        musicSeek.value =
+            (melodyAudio.currentTime / melodyAudio.duration) * 100;
+    }
+});
+
+musicSeek.addEventListener("input", () => {
+    if (Number.isFinite(melodyAudio.duration)) {
+        melodyAudio.currentTime =
+            (Number(musicSeek.value) / 100) * melodyAudio.duration;
+    }
+});
+
+if (rathinamoPlayer) {
+    rathinamoPlayer.addEventListener('timeupdate', syncMelodyLyrics);
+    rathinamoPlayer.addEventListener('seeked', syncMelodyLyrics);
+
+    rathinamoPlayer.addEventListener('play', () => {
+        if (melodySyncTimer) clearInterval(melodySyncTimer);
+        melodySyncTimer = setInterval(syncMelodyLyrics, 120);
+        document.getElementById('melodyStatus').textContent =
+            'Lyrics will glow along with the song. 🎵';
+        document.getElementById('melodyPlayerCard').classList.add('playing');
+    });
+
+    rathinamoPlayer.addEventListener('pause', () => {
+        if (melodySyncTimer) clearInterval(melodySyncTimer);
+        melodySyncTimer = null;
+        document.getElementById('melodyPlayerCard').classList.remove('playing');
+        syncMelodyLyrics();
+    });
+
+    rathinamoPlayer.addEventListener('ended', () => {
+        if (melodySyncTimer) clearInterval(melodySyncTimer);
+        melodySyncTimer = null;
+        melodyLines.forEach(line => line.classList.remove('active'));
+        document.getElementById('melodyStatus').textContent =
+            'A song ends, but what it reminds me of stays. ❤️';
+        document.getElementById('melodyPlayerCard').classList.remove('playing');
+        document.getElementById('melodyProgressFill').style.width = '100%';
+    });
+
+    rathinamoPlayer.addEventListener('seeked', syncMelodyLyrics);
+    rathinamoPlayer.addEventListener('timeupdate', syncMelodyLyrics);
+}
 
 /* =================================================
    SECRET KEY SCREEN NAVIGATION
